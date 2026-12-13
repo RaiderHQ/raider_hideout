@@ -6,6 +6,10 @@
 
 Migrations run on start with Docker (the image's entrypoint) and the systemd unit (`ExecStartPre`). If you start a bare `bin/rails server`, run `bin/rails db:prepare` first. Keep `storage/hideout-secrets.yml`: if it is lost on an install that has users, Hideout refuses to start rather than generate new keys that cannot read your data.
 
+## To Ruby 4.0.10
+
+Docker and Kamal need nothing: the image brings its own Ruby. From source, install Ruby 4.0.10 before `git pull && bundle install`, or rbenv stops with "version ruby-4.0.10 is not installed": `mise use -g ruby@4.0.10` (or `rbenv install 4.0.10`). If you copied `deploy/systemd/hideout.service`, change `ruby/4.0.5/bin` to `ruby/4.0.10/bin` in its `PATH`, then `sudo systemctl daemon-reload` before you restart.
+
 ## From R2_* settings (raider_saas 9c)
 
 Production no longer reads `secret_key_base` from `config/credentials.yml.enc`. Before upgrading an install that used it, set `SECRET_KEY_BASE` to the old value (`bin/rails credentials:show`). Otherwise Hideout generates a new one, finds existing users, and refuses to start.
