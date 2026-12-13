@@ -3,6 +3,9 @@
 # pull to refresh defaults to off, so its rules carry the setting explicitly. Later rules win.
 # Hotwire Native matches a pattern anywhere in the path, so the never-navigate rule is anchored:
 # a project slug such as mcp-server or api must still open.
+# Projects replaces the tab's root, so reaching it from a deep page leaves no back stack. "/"
+# keeps clear_all, which the app reads as "start over at this tab's own page": it is the
+# default return after signing in, and on the Account tab it must lead back to Account.
 module NativePathConfiguration
   APP_API = 1
   PLATFORMS = %w[ios android].freeze
@@ -13,7 +16,8 @@ module NativePathConfiguration
     [ [ "/new$", "/edit$" ], { context: "modal", pull_to_refresh_enabled: false }, false ],
     [ [ "/session/new$" ], { context: "modal", modal_dismiss_gesture_enabled: false, pull_to_refresh_enabled: false }, false ],
     [ [ "/passwords/new$", "/passwords/edit" ], { context: "modal", pull_to_refresh_enabled: false }, false ],
-    [ [ "^/projects$", "^/$" ], { presentation: "clear_all" }, true ],
+    [ [ "^/projects$" ], { presentation: "replace_root" }, true ],
+    [ [ "^/$" ], { presentation: "clear_all" }, true ],
     [ [ "/test_results/\\d+/trace/\\d+$" ], { pull_to_refresh_enabled: false }, false ],
     [ [ "^/attachments/\\d+" ], { view_controller: "attachment" }, false ],
     [ [ "^/account/server$" ], { view_controller: "server_address" }, false ],

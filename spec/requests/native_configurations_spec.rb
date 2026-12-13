@@ -7,7 +7,8 @@ RSpec.describe "Native path configuration", type: :request do
       [ [ "/new$", "/edit$" ], { "context" => "modal", "pull_to_refresh_enabled" => false } ],
       [ [ "/session/new$" ], { "context" => "modal", "modal_dismiss_gesture_enabled" => false, "pull_to_refresh_enabled" => false } ],
       [ [ "/passwords/new$", "/passwords/edit" ], { "context" => "modal", "pull_to_refresh_enabled" => false } ],
-      [ [ "^/projects$", "^/$" ], { "presentation" => "clear_all" } ],
+      [ [ "^/projects$" ], { "presentation" => "replace_root" } ],
+      [ [ "^/$" ], { "presentation" => "clear_all" } ],
       [ [ "/test_results/\\d+/trace/\\d+$" ], { "pull_to_refresh_enabled" => false } ],
       [ [ "^/attachments/\\d+" ], { "view_controller" => "attachment" } ],
       [ [ "^/account/server$" ], { "view_controller" => "server_address" } ],
@@ -34,8 +35,18 @@ RSpec.describe "Native path configuration", type: :request do
     expect(body["rules"].map { |rule| rule["patterns"] }).to eq(expected_rules.map { |rule| rule["patterns"] })
     expect(body["rules"]).to all(satisfy { |rule| [ true, false ].include?(rule.dig("properties", "pull_to_refresh_enabled")) })
     expect(body["rules"].map { |rule| rule.dig("properties", "pull_to_refresh_enabled") })
-      .to eq([ true, false, false, false, true, false, false, false, false ])
-    expect(body["rules"][6]["properties"]["view_controller"]).to eq("attachment")
+      .to eq([ true, false, false, false, true, true, false, false, false, false ])
+    expect(body["rules"][7]["properties"]["view_controller"]).to eq("attachment")
+  end
+
+  it "resets the stack to Projects but starts the root over on its own tab" do
+    get "/configurations/ios_v1.json"
+    presentation = ->(path) { merged_properties(response.parsed_body["rules"], path)["presentation"] }
+    expect(presentation.("/projects")).to eq("replace_root")
+    expect(presentation.("/")).to eq("clear_all")
+    %w[/projects/shop-tests /projects/shop-tests/builds /projects/new /account].each do |path|
+      expect(presentation.(path)).to be_nil, path
+    end
   end
 
   it "has no other platforms or formats" do
@@ -55,5 +66,11 @@ RSpec.describe "Native path configuration", type: :request do
     %w[/mcp /api/v1/runs /letter_opener].each do |path|
       expect(patterns.any? { |pattern| pattern.match?(path) }).to be(true), path
     end
+  end
+
+  # As Hotwire Native matches: a pattern anywhere in the path; later rules win.
+  def merged_properties(rules, path)
+    rules.select { |rule| rule["patterns"].any? { |pattern| Regexp.new(pattern).match?(path) } }
+      .reduce({}) { |merged, rule| merged.merge(rule["properties"]) }
   end
 end
