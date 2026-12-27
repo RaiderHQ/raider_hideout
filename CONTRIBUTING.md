@@ -10,7 +10,7 @@ Security problems go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## Setting up
 
-You need Ruby 4.0.5 (see `.ruby-version`), SQLite and libvips. Postgres is optional.
+You need Ruby 4.0.10 (see `.ruby-version`), SQLite and libvips. Postgres is optional.
 
     bundle install
     bin/rails db:prepare

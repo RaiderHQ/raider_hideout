@@ -5,7 +5,7 @@ For a VM or a server you manage, without Docker.
 ## Requirements
 
 - Linux or macOS, a C toolchain (`build-essential` on Debian/Ubuntu), `libyaml-dev`, `libvips`, `sqlite3`.
-- Ruby 4.0.5. Most distributions don't package it yet; install it with [mise](https://mise.jdx.dev) (`mise use -g ruby@4.0.5`) or rbenv.
+- Ruby 4.0.10. Most distributions don't package it yet; install it with [mise](https://mise.jdx.dev) (`mise use -g ruby@4.0.10`) or rbenv.
 - Optional: `libpq-dev` for Postgres.
 
 ## Steps
