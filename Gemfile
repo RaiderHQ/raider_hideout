@@ -92,7 +92,7 @@ end
 group :test do
   gem "webmock"
   gem "capybara", "~> 3.40"
-  gem "selenium-webdriver", "~> 4.47"
+  gem "selenium-webdriver", "~> 4.55"
   gem "raider_reporter", "~> 1.0"
   gem "json_schemer", "~> 2.5"
 end
