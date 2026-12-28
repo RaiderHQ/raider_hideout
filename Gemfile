@@ -82,7 +82,7 @@ gem "pagy", "~> 43.8"
 gem "chartkick", "~> 5.1"
 # Analytics CSV export; a bundled gem since Ruby 3.4, so it must be listed (spec 2026-10-28 §4.6).
 gem "csv", "~> 3.3"
-gem "mcp", "~> 1.8.1"
+gem "mcp", "~> 1.15.0"
 
 group :development, :test do
   gem "rspec-rails", "~> 8.0"
@@ -93,6 +93,6 @@ group :test do
   gem "webmock"
   gem "capybara", "~> 3.40"
   gem "selenium-webdriver", "~> 4.47"
-  gem "raider_reporter", "~> 0.7"
+  gem "raider_reporter", "~> 1.0"
   gem "json_schemer", "~> 2.5"
 end
