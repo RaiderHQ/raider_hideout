@@ -3,6 +3,35 @@ require "rails_helper"
 RSpec.describe "GitHub workflows" do
   def workflow(name) = YAML.safe_load(Rails.root.join(".github/workflows/#{name}").read, aliases: true)
 
+  def workflow_files = Rails.root.glob(".github/workflows/*.{yml,yaml}")
+
+  # Every action a workflow uses: as a step, or as a whole job (a reusable workflow)
+  def actions_used
+    workflow_files.flat_map do |file|
+      workflow(file.basename)["jobs"].values.flat_map { |job| [ job, *job["steps"] ] }.filter_map { |step| step["uses"] }
+    end
+  end
+
+  it "names every action by an exact commit, with its version in a comment" do
+    lines = workflow_files.flat_map { |file| file.readlines.grep(/^\s*(- )?uses:/) }
+    expect(lines.size).to eq(actions_used.size)
+    loose = lines.grep_v(/uses: [\w.\/-]+@\h{40} # v\d+\.\d+\.\d+$/)
+    expect(loose.map(&:strip)).to eq([])
+  end
+
+  it "lets Dependabot propose updates for the actions" do
+    updates = YAML.safe_load(Rails.root.join(".github/dependabot.yml").read)["updates"]
+    actions = updates.find { |update| update["package-ecosystem"] == "github-actions" }
+    expect(actions).to include("directory" => "/", "schedule" => { "interval" => "weekly" })
+    expect(actions["open-pull-requests-limit"]).to be_positive
+  end
+
+  it "gives only the release job the right to publish packages" do
+    release = workflow("release.yml")
+    expect(release["permissions"]).to eq({})
+    expect(release.dig("jobs", "image", "permissions")).to eq("contents" => "read", "packages" => "write")
+  end
+
   it "runs the specs and both boot checks on every push and pull request" do
     ci = workflow("ci.yml")
     triggers = ci[true] || ci["on"]
@@ -55,7 +84,6 @@ RSpec.describe "GitHub workflows" do
   it "publishes a multi-arch image to GHCR on version tags" do
     release = workflow("release.yml")
     expect(release.dig(true, "push", "tags") || release.dig("on", "push", "tags")).to eq([ "v*" ])
-    expect(release["permissions"]).to include("packages" => "write")
     steps = release.dig("jobs", "image", "steps")
     build = steps.find { |s| s["uses"].to_s.start_with?("docker/build-push-action") }
     expect(build.dig("with", "platforms")).to eq("linux/amd64,linux/arm64")
