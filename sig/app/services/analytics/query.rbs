@@ -1,0 +1,16 @@
+module Analytics
+  class Query < Search::BaseQuery
+    EXECUTED: Array[String]
+    FAILED: String
+    RATE: String
+
+    def initialize: (untyped project, Filter filter, ?now: Time) -> void
+    def self.floored_rate: (Integer failures, Integer executed) -> Integer?
+    def any_executed?: () -> bool
+
+    private
+
+    def results: () -> untyped
+    def executed: () -> untyped
+  end
+end

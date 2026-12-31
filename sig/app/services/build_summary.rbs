@@ -1,0 +1,56 @@
+class BuildSummary
+  @build: untyped
+  @url: String
+  @top_error_counts: untyped
+  @comparison: untyped
+  @verdicts: untyped
+  @failed_total: Integer?
+  @failed_results: untyped
+  @flaky_ids: Array[Integer]?
+  @flaky_cases: untyped
+
+  MARKER: String
+  MAX_FAILURES: Integer
+  MAX_FLAKY: Integer
+  MAX_TOP_ERRORS: Integer
+  MAX_ERROR_LENGTH: Integer
+  MAX_CELL_LENGTH: Integer
+  RANK: Hash[Symbol, Integer]
+  ESCAPED: Regexp
+  GATE_ICONS: Hash[String, String]
+
+  def initialize: (untyped build, url: String) -> void
+  def state: () -> String
+  def markdown: () -> String
+
+  private
+
+  def headline: () -> String
+  def gate_line: () -> String?
+  def top_errors_section: () -> String?
+  def top_error_counts: () -> Array[[ Integer, Integer ]]
+  def top_error_line: (untyped group, Integer count) -> String
+  def error_group_url: (untyped group) -> String
+  def code_span: (String? value) -> String
+  def failures_section: () -> String?
+  def failure_row: (untyped result) -> String
+  def status_label: (Integer test_case_id) -> String
+  def comparison: () -> untyped
+  def verdicts: () -> untyped
+  def comparison_suffix: () -> String
+  def fixed_line: () -> String?
+  def flaky_section: () -> String?
+  def waiting_line: () -> String?
+  def more_text: (Integer count) -> String
+  def failed_scope: () -> untyped
+  def failing_scope: () -> untyped
+  def failed_total: () -> Integer
+  def failed_results: () -> untyped
+  def ranked_failed_results: () -> untyped
+  def flaky_ids: () -> Array[Integer]
+  def flaky_total: () -> Integer
+  def flaky_cases: () -> untyped
+  def clip: (String? value) -> String
+  def first_line: (String? message) -> String?
+  def md_escape: (String? value) -> String
+end

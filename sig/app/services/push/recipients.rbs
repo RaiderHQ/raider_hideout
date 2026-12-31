@@ -1,0 +1,24 @@
+module Push
+  module Recipients
+    def self.call: (untyped build, ?attempt: Integer) -> Array[[ untyped, Array[String] ]]
+
+    class Facts
+      @build: untyped
+      @project: untyped
+      @attempt: Integer
+      @rerun_starter_ids: Set[Integer]?
+      @default_branch_failure: untyped
+      @new_flaky: untyped
+
+      def initialize: (untyped build, untyped project, Integer attempt) -> void
+      def events_for: (Integer user_id, untyped preference) -> Array[String]
+
+      private
+
+      def rerun_starter_ids: () -> Set[Integer]
+      def default_branch_failure?: () -> untyped
+      def new_flaky?: () -> untyped
+      def gate_failed?: () -> bool
+    end
+  end
+end

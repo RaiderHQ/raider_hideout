@@ -1,0 +1,26 @@
+class Backup
+  @dir: Pathname
+  @db_config: untyped
+  @logger: untyped
+
+  class Failed < StandardError
+  end
+
+  PATTERN: Regexp
+  DAILY: Integer
+  WEEKLY: Integer
+
+  def self.dir: () -> Pathname
+  def self.keep: (Array[String] names) -> Array[String]
+  def self.week_of: (String name) -> [ Integer, Integer ]
+  def initialize: (?dir: untyped, ?db_config: untyped, ?logger: untyped) -> void
+  def create: (?now: Time) -> Pathname?
+  def rotate: () -> void
+  def restore: (String | Pathname file) -> Pathname
+
+  private
+
+  def database_path: () -> Pathname
+  def snapshot: (Pathname target) -> void
+  def check!: (Pathname path) -> void
+end

@@ -1,0 +1,9 @@
+module Builds
+  class RunTestsPanel
+    @project: untyped
+    @role_at_least: ^(Symbol role) -> bool
+
+    def initialize: (untyped project, role_at_least: ^(Symbol role) -> bool) -> void
+    def state: () -> Symbol?
+  end
+end

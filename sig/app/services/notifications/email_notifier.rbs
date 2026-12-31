@@ -1,0 +1,10 @@
+module Notifications
+  class EmailNotifier
+    @channel: untyped
+
+    MAIL_ERRORS: Array[singleton(Exception)]
+
+    def initialize: (untyped channel) -> void
+    def deliver: (Message message) -> nil
+  end
+end

@@ -1,0 +1,26 @@
+class InstanceSetup
+  include ActiveModel::Model
+
+  include ActiveModel::Attributes
+
+  class AlreadyDone < StandardError
+  end
+
+  class Result < Data
+    attr_reader user: untyped
+    attr_reader organization: untyped
+    attr_reader project: untyped
+    attr_reader token: String
+
+    def self.new: (user: untyped, organization: untyped, project: untyped, token: String) -> instance
+    def with: (**untyped fields) -> instance
+  end
+
+  def self.pending?: () -> bool
+  def save: () -> (Result | false)
+
+  private
+
+  def lock_users!: () -> void
+  def create_everything: () -> Result
+end

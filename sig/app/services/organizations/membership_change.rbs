@@ -1,0 +1,34 @@
+module Organizations
+  class MembershipChange
+    @actor: untyped
+    @membership: untyped
+    @organization: untyped
+
+    class Forbidden < StandardError
+      @required_role: String
+
+      attr_reader required_role: String
+
+      def initialize: (?String required_role) -> void
+    end
+
+    class Invalid < StandardError
+    end
+
+    LAST_OWNER: String
+    PERSONAL_DEMOTION: String
+    PERSONAL: String
+
+    def self.update_role!: (actor: untyped, membership: untyped, role: String | Symbol) -> void
+    def self.remove!: (actor: untyped, membership: untyped) -> void
+    def initialize: (untyped actor, untyped membership) -> void
+    def update_role!: (String role) -> void
+    def remove!: () -> void
+
+    private
+
+    def with_locked_state: () { () -> void } -> void
+    def authorize_manage!: (?granting: String?) -> void
+    def guard_last_owner!: () -> void
+  end
+end

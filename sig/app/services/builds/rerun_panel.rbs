@@ -1,0 +1,21 @@
+module Builds
+  class RerunPanel
+    @build: untyped
+    @role_at_least: ^(Symbol role) -> bool
+    @state: Symbol?
+    @records: untyped
+    @pending: untyped
+
+    RECORD_LIMIT: Integer
+
+    def initialize: (untyped build, role_at_least: ^(Symbol role) -> bool) -> void
+    def state: () -> Symbol?
+    def button?: () -> bool
+    def pending: () -> untyped
+    def records: () -> untyped
+
+    private
+
+    def compute_state: () -> Symbol?
+  end
+end

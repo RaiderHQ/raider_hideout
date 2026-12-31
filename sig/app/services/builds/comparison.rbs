@@ -1,0 +1,31 @@
+module Builds
+  class Comparison
+    @build: untyped
+    @expired: untyped
+    @current: Hash[Integer, Integer]?
+    @previous: Hash[Integer, Integer]?
+    @buckets: Hash[Symbol, Array[untyped]]?
+
+    FAILED: Integer
+    PASSED: Integer
+    STATUS_SQL: String
+    BUCKETS: Array[Symbol]
+
+    def initialize: (untyped build) -> void
+    def baseline: () -> untyped
+    def available?: () -> bool
+    def branch: () -> String?
+    def counts: () -> Hash[Symbol, Integer]
+    def expired?: () -> untyped
+    def status_for: (Integer test_case_id) -> (:still_failing | :new_failure)?
+    def new_test?: (Integer test_case_id) -> bool
+
+    private
+
+    def current: () -> Hash[Integer, Integer]
+    def previous: () -> Hash[Integer, Integer]
+    def statuses: (untyped build) -> Hash[Integer, Integer]
+    def buckets: () -> Hash[Symbol, Array[untyped]]
+    def build_buckets: () -> Hash[Symbol, Array[untyped]]
+  end
+end

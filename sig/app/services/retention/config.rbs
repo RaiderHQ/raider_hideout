@@ -1,0 +1,11 @@
+module Retention
+  class Config < Data
+    attr_reader attachment_days: Integer
+    attr_reader result_days: Integer
+
+    def self.new: (attachment_days: Integer, result_days: Integer) -> instance
+    def with: (**untyped fields) -> instance
+    def self.from: (Hideout::_Env env) -> Config
+    def self.days: (Hideout::_Env env, String name, Integer default) -> Integer
+  end
+end

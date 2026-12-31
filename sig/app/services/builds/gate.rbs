@@ -1,0 +1,22 @@
+module Builds
+  class Gate
+    @build: untyped
+    @attempt: Integer
+
+    def self.evaluate!: (untyped build, ?attempt: Integer) -> bool
+    def initialize: (untyped build, ?attempt: Integer) -> void
+    def evaluate!: () -> bool
+
+    private
+
+    def recorded_attempt: () -> Integer
+    def write_verdict: () -> bool
+    def broadcast: () -> void
+    def verdict: () -> [ String, Hideout::json ]
+    def pass_rate: (Integer min) -> Hideout::json
+    def new_failures: () -> Hideout::json
+    def new_flaky: () -> Hideout::json
+    def outcome: (bool failed) -> String
+    def skipped: (String reason) -> Hideout::json
+  end
+end

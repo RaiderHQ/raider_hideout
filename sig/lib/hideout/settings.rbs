@@ -1,0 +1,14 @@
+module Hideout
+  TRUE_VALUES: Array[String]
+  FALSE_VALUES: Array[String]
+  PERMISSIONS_POLICY: String
+
+  def self.flag: (_Env env, String name) -> String
+  def self.open_signup?: (?_Env env) -> bool
+  def self.force_ssl?: (?_Env env) -> bool
+  def self.assume_ssl?: (?_Env env) -> bool
+  def self.url_protocol: (?_Env env) -> String
+  def self.mail_enabled?: (?_Env env, ?rails_env: untyped) -> bool
+  def self.host_name: (?_Env env) -> String
+  def self.base_url: (?Hideout::_Env env, ?rails_env: untyped) -> String
+end

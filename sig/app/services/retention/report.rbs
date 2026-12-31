@@ -1,0 +1,12 @@
+module Retention
+  class Report < Struct[untyped]
+    attr_accessor runs: Integer
+    attr_accessor results: Integer
+    attr_accessor attachments: Integer
+    attr_accessor error_groups: Integer
+    attr_accessor test_cases: Integer
+
+    def self.new: (runs: Integer, results: Integer, attachments: Integer, error_groups: Integer, test_cases: Integer) -> instance
+    def self.zero: () -> Report
+  end
+end

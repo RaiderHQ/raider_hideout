@@ -1,0 +1,32 @@
+module Search
+  class TestsQuery < BaseQuery
+    @scope: untyped
+
+    class Row < Struct[untyped]
+      attr_accessor test_case: untyped
+      attr_accessor latest_status: String?
+      attr_accessor pass_rate: Integer?
+      attr_accessor failures: Integer
+      attr_accessor avg_duration_ms: Integer
+      attr_accessor last_run_at: Time?
+      attr_accessor flaky: bool
+
+      def self.new: (test_case: untyped, latest_status: String?, pass_rate: Integer?, failures: Integer, avg_duration_ms: Integer, last_run_at: Time?, flaky: bool) -> instance
+    end
+
+    PASSED: String
+    FAILED: String
+    ORDERS: Hash[String, String]
+
+    def count: () -> Integer
+    def page: (limit: Integer, offset: Integer) -> Array[Row]
+    def row_for: (untyped test_case) -> Row?
+
+    private
+
+    def rows: (untyped relation, limit: Integer, offset: Integer) -> Array[Row]
+    def scope: () -> untyped
+    def error_case_ids: () -> untyped
+    def latest_matching: (untyped scope) -> untyped
+  end
+end

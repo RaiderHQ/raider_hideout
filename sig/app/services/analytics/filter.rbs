@@ -1,0 +1,35 @@
+module Analytics
+  class Filter
+    @default_branch: untyped
+    @notices: Array[String]
+    @search: Search::Filter
+
+    RANGES: Array[String]
+    DEFAULT_RANGE: String
+    ACCEPTED: Array[String]
+
+    attr_reader notices: Array[String]
+    attr_reader search: Search::Filter
+
+    def self.parse: (String? query, default_branch: String?) -> Filter
+    def initialize: (default_branch: String?) -> void
+    def branch: () -> String?
+    def file: () -> String?
+    def tags: () -> Array[String]
+    def since: () -> String
+    def days: () -> Integer
+    def length: () -> untyped
+    def range_start: (?Time now) -> Time
+    def narrowed?: () -> bool
+    def to_query: (?file: String?) -> String
+    def explore_query: (?sort: String?, ?flaky: bool) -> String
+
+    private
+
+    def read: (String query) -> void
+    def keep: (String? quoted_key, String? quoted_value, String? key, String? value, String? text) -> String?
+    def accept: (String key, String value, String token) -> String?
+    def ignore: (String term) -> nil
+    def quote: (String value) -> String
+  end
+end

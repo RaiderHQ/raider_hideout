@@ -1,0 +1,58 @@
+module Search
+  class Filter
+    @text: Array[String]
+    @name: String?
+    @file: String?
+    @error: String?
+    @statuses: Array[String]
+    @branch: String?
+    @tags: Array[String]
+    @flaky: bool
+    @quarantined: bool
+    @since: String
+    @sort: String?
+    @notices: Array[String]
+
+    LEVELS: Array[String]
+    STATUSES: Array[String]
+    RANGES: Hash[String, untyped]
+    DEFAULT_RANGE: String
+    SORTS: Array[String]
+    MAX_QUERY: Integer
+    MAX_TERMS: Integer
+    MAX_VALUE: Integer
+    FIELDS: Array[Symbol]
+    TOKEN: Regexp
+    KEY_LIKE: Regexp
+
+    attr_reader notices: Array[String]
+
+    def self.parse: (String? query) -> Filter
+    def self.from_params: (untyped params, ?default_branch: String?, ?level: String) -> Filter
+    def initialize: (?text: Array[String], ?name: String?, ?file: String?, ?error: String?, ?statuses: Array[String], ?branch: String?, ?tags: Array[String], ?flaky: bool, ?quarantined: bool, ?since: String, ?sort: String?) -> void
+    def to_h: () -> Hash[Symbol, untyped]
+    def ==: (untyped other) -> bool
+
+    alias eql? ==
+
+    def hash: () -> Integer
+    def narrowed?: () -> bool
+    def range_start: (?Time now) -> untyped
+    def sort_for: (String level) -> String
+    def to_query: () -> String
+    def to_params: () -> Hash[String, untyped]
+
+    private
+
+    def read_query: (String query) -> void
+    def read_params: (Hash[String, untyped] params, String? default_branch, String level) -> void
+    def assign: (String key, String raw, String token) -> void
+    def assign_statuses: (String value) -> void
+    def assign_choice: (Symbol field, String value, Array[String] allowed, String token, String hint) -> void
+    def add_text: (String? raw) -> void
+    def split_tags: (String value) -> Array[String]
+    def clean: (String? raw, String key) -> untyped
+    def quote: (String value) -> String
+    def quote_text: (String word) -> String
+  end
+end

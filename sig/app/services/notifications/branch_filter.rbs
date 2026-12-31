@@ -1,0 +1,9 @@
+module Notifications
+  module BranchFilter
+    DEFAULT_BRANCHES: Array[String]
+
+    def self.match?: (untyped channel, untyped build) -> bool
+    def self.default_match?: (untyped build) -> bool
+    def self.pattern_match?: (String? pattern, String? branch) -> bool
+  end
+end

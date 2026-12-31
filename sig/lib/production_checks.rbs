@@ -1,0 +1,22 @@
+module ProductionChecks
+  class MissingConfiguration < StandardError
+  end
+
+  REQUIRED: Array[String]
+  MAIL_REQUIRED: Array[String]
+  S3_REQUIRED: Array[String]
+  BACKUP_REQUIRED: Array[String]
+  SMTP_WARNING: String
+  HTTPS_WARNING: String
+  SETUP_CODE_TOO_SHORT: String
+  OPEN_SIGNUP_NEEDS_SMTP: String
+
+  def self.enabled?: (Hideout::_Env env, ?rails_env: untyped) -> bool
+  def self.verify!: (Hideout::_Env env, ?logger: untyped, ?err: Hideout::_Output) -> true
+  def self.warnings: (Hideout::_Env env) -> Array[String]
+  def self.setup_code_too_short?: (Hideout::_Env env) -> bool
+  def self.smtp?: (Hideout::_Env env) -> bool
+  def self.required: (Hideout::_Env env) -> Array[String]
+  def self.backup_region_missing?: (Hideout::_Env env) -> bool
+  def self.storage_problems: (Hideout::_Env env) -> Array[String]
+end

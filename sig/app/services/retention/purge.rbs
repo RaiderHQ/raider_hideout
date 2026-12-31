@@ -1,0 +1,28 @@
+module Retention
+  class Purge
+    @config: Config
+    @pause: untyped
+    @now: untyped
+    @dry_run: bool
+    @report: Report
+    @run_ids: Set[Integer]
+
+    BATCH_SIZE: Integer
+    PAUSE: Float
+
+    def initialize: (?config: Config, ?pause: Numeric) -> void
+    def call: (?now: Time, ?dry_run: bool) -> Report
+
+    private
+
+    def attachment_cutoff: () -> untyped
+    def result_cutoff: () -> untyped
+    def purge_attachments: () -> void
+    def purge_results: () -> void
+    def purge_orphans: () -> void
+    def each_batch: (untyped scope) { (Array[Integer] ids) -> void } -> void
+    def attachments_for: (untyped run_ids) -> untyped
+    def purge_attachment_files: (Array[Integer] run_ids) -> void
+    def delete_in_batches: (untyped scope) -> untyped
+  end
+end

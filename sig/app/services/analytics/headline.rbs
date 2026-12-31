@@ -1,0 +1,29 @@
+module Analytics
+  class Headline
+    @current: Array[BuildPoints::Point]
+    @previous: Array[BuildPoints::Point]
+
+    class Number < Struct[untyped]
+      attr_accessor value: Integer?
+      attr_accessor delta: String?
+
+      def self.new: (value: Integer?, delta: String?) -> instance
+    end
+
+    NO_DATA: String
+
+    def initialize: (untyped project, Filter filter, ?now: Time) -> void
+    def empty?: () -> bool
+    def builds: () -> Number
+    def pass_rate: () -> Number
+    def avg_duration_ms: () -> Number
+    def flaky: () -> Number
+
+    private
+
+    def number: (Symbol metric, Symbol kind) -> Number
+    def value_of: (Symbol metric, Array[BuildPoints::Point] points) -> Integer?
+    def delta: (Integer? value, Integer? previous, Symbol kind) -> String?
+    def change: (Integer diff, String unit) -> String
+  end
+end

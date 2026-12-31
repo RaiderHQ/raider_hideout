@@ -25,6 +25,8 @@ Run what CI runs:
     bin/rails tailwindcss:build
     bundle exec rspec
     bin/rubocop
+    bundle exec reek .
+    bundle exec steep check
     bin/brakeman --no-pager
     bin/bundler-audit
 

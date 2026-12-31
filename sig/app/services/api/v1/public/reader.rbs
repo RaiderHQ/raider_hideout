@@ -1,0 +1,65 @@
+module Api
+  module V1
+    module Public
+      class Reader
+        @user: untyped
+        @url_options: Hash[Symbol, untyped]
+        @now: Time
+
+        class NotFound < StandardError
+        end
+
+        class InvalidParams < StandardError
+          @details: Array[String]
+
+          attr_reader details: Array[String]
+
+          def initialize: (untyped details) -> void
+        end
+
+        class Paging < Data
+          attr_reader page: Integer
+          attr_reader per_page: Integer
+
+          def self.new: (page: Integer, per_page: Integer) -> instance
+          def with: (**untyped fields) -> instance
+          def offset: () -> Integer
+        end
+
+        DEFAULT_PER_PAGE: Integer
+        MAX_PER_PAGE: Integer
+        MAX_PAGE: Integer
+        BUILD_STATUSES: Array[String]
+        RANGES: Hash[String, untyped]
+        DEFAULT_ERROR_RANGE: String
+        LATEST_BUILDS_JOIN: String
+        PROJECT_ORDER: untyped
+
+        def initialize: (user: untyped, base_url: untyped, ?now: Time) -> void
+        def projects: (?untyped params) -> json_list
+        def project: (String slug) -> untyped
+        def builds: (String slug, ?untyped params) -> json_list
+        def build: (String slug, String | Integer id, ?untyped params) -> untyped
+        def test_cases: (String slug, ?untyped params) -> json_list
+        def test_case: (String slug, untyped id) -> untyped
+        def error_groups: (String slug, ?untyped params) -> json_list
+        def error_group: (String slug, untyped id) -> untyped
+        def flaky_tests: (String slug, ?untyped params) -> json_list
+        def quarantines: (String slug, ?untyped params) -> json_list
+
+        private
+
+        def options: (untyped params) -> Hash[Symbol, untyped]
+        def paging: (Hash[Symbol, untyped] params, Array[String] errors) -> Paging
+        def whole: (untyped value, Integer default) -> Integer?
+        def list: (Array[untyped] data, Paging paging, Integer total, **untyped meta) -> json_list
+        def find_project: (String slug) -> untyped
+        def choice: (untyped value, Array[String] allowed, String name, Array[String] errors) -> untyped
+        def find_build: (untyped project, untyped id, untyped branch) -> untyped
+        def find_record: (untyped scope, untyped id) -> (untyped | nil)
+        def quarantined_case_ids: (untyped project, Array[Integer] ids) -> Set[Integer]
+        def affected_tests: (untyped project, Array[Integer] group_ids, ?since: Time?) -> Hash[Integer, Integer]
+      end
+    end
+  end
+end

@@ -1,0 +1,15 @@
+module Hideout
+  module SetupCode
+    self.@generated: String?
+
+    ALPHABET: Array[String]
+    LENGTH: Integer
+
+    def self.current: (?_Env env) -> String
+    def self.display: (?_Env env) -> String
+    def self.valid?: (String? candidate, ?_Env env) -> bool
+    def self.normalize: (String? value) -> String
+    def self.announcement: (?Hideout::_Env env, ?rails_env: untyped) -> String
+    def self.reset!: () -> void
+  end
+end

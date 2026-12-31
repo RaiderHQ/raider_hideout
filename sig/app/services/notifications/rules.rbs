@@ -1,0 +1,12 @@
+module Notifications
+  module Rules
+    CANDIDATES: Integer
+
+    def self.call: (untyped channel, untyped build, ?attempt: Integer) -> Array[String]
+    def self.recovered?: (untyped build, Integer attempt) -> bool
+    def self.previous_failed?: (untyped build) -> bool
+    def self.new_flaky?: (untyped build) -> bool
+    def self.new_flaky_scope: (untyped build) -> untyped
+    def self.low_pass_rate?: (untyped channel, untyped build) -> untyped
+  end
+end

@@ -1,0 +1,44 @@
+module Projects
+  class RunTests
+    @project: untyped
+    @user: untyped
+    @ref: String
+    @tags: String?
+
+    class Outcome < Data
+      attr_reader ok: bool
+      attr_reader message: String
+      attr_reader request: untyped
+
+      def self.new: (ok: bool, message: String, request: untyped) -> instance
+      def with: (**untyped fields) -> instance
+    end
+
+    DOUBLE_TAP: untyped
+    HOURLY_CAP: Integer
+    SET_UP: String
+    ASK_ADMIN: String
+    BAD_REF: String
+    BAD_TAGS: String
+    CAPPED: String
+    COPY: Hash[Integer, String]
+    REFUSED: String
+    BUSY: String
+    NETWORK: String
+
+    def self.call: (project: untyped, user: untyped, ref: String?, tags: String?) -> Outcome
+    def self.error_copy: (untyped code, ?String? message) -> String
+    def self.setup_copy: (untyped project, untyped user) -> String
+    def initialize: (untyped project, untyped user, String? ref, String? tags) -> void
+    def call: () -> Outcome
+
+    private
+
+    def guard: () -> Outcome?
+    def dispatch: (untyped access, untyped request) -> Outcome
+    def settle: (untyped access, untyped request, Github::Response response) -> Outcome
+    def outcome_copy: (String status, untyped request) -> String
+    def status_for: (Integer | :network code) -> String
+    def refuse: (String message) -> Outcome
+  end
+end

@@ -1,0 +1,71 @@
+# What app/services and lib use of Rails and other gems without signatures. A constant that is
+# untyped is not checked, but the Ruby around it is.
+module Rails
+  def self.application: () -> untyped
+  def self.env: () -> untyped
+  def self.logger: () -> untyped
+  def self.root: () -> Pathname
+end
+
+module ActiveModel
+  module Model
+  end
+
+  module Attributes
+  end
+end
+
+module ActiveRecord
+  Base: untyped
+
+  class RecordInvalid < StandardError
+    def record: () -> untyped
+  end
+
+  class RecordNotFound < StandardError
+  end
+
+  class RecordNotUnique < StandardError
+  end
+end
+
+module ActiveStorage
+  Attachment: untyped
+end
+
+module ActiveSupport
+  SecurityUtils: untyped
+end
+
+module ActionView
+  RecordIdentifier: untyped
+end
+
+module Arel
+  Table: untyped
+
+  def self.sql: (String raw) -> untyped
+end
+
+module Aws
+  S3: untyped
+
+  module Errors
+    class ServiceError < StandardError
+    end
+  end
+end
+
+module Seahorse
+  module Client
+    class NetworkingError < StandardError
+    end
+  end
+end
+
+module SQLite3
+  Database: untyped
+
+  class Exception < StandardError
+  end
+end
