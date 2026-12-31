@@ -29,8 +29,15 @@ RSpec.describe "Signing in", type: :system do
 
     visit account_path
     click_on "Sign out"
+    expect(page).to have_current_path(new_session_path)
     visit project_path(project)
     expect(page).to have_current_path(new_session_path)
+  end
+
+  it "keeps the sign-in cookie out of reach of page scripts" do
+    signed_in_as(owner)
+    expect(page.driver.browser.manage.cookie_named("session_id")).to include(http_only: true, same_site: "Lax")
+    expect(page.evaluate_script("document.cookie")).not_to include("session_id")
   end
 
   it "sets up a new server from the setup link, once" do

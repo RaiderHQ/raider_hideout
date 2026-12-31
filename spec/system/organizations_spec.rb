@@ -71,7 +71,8 @@ RSpec.describe "Organizations and members", type: :system do
     first_digest = Invitation.sole.token_digest
 
     click_on "Resend"
-    expect(page).to have_content(/sent/i)
+    # Not just "sent": the message of the first invitation is still on the page.
+    expect(page).to have_content("Invitation resent to guest@example.com.")
     expect(Invitation.sole.token_digest).not_to eq(first_digest)
 
     accept_confirm { click_on "Revoke" }
