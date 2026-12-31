@@ -32,6 +32,7 @@ RSpec.describe Api::V1::Public::Reader do
       expect(last[:meta]).to eq(page: 2, per_page: 2, total: 3, next_page: nil)
       expect(first[:data].size).to eq(2)
       expect((first[:data] + last[:data]).map { _1[:name] }).to eq(%w[P0 P1 P2])
+      expect(reader.projects(per_page: 3)[:meta][:next_page]).to be_nil
     end
 
     it "uses 50 per page when nothing or an empty value is given" do
