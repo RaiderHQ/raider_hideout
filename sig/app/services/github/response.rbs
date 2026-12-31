@@ -1,0 +1,11 @@
+module Github
+  class Response < Data
+    attr_reader status: (Integer | :network)
+    attr_reader message: String?
+    attr_reader run_id: String?
+    attr_reader html_url: String?
+
+    def self.new: (status: (Integer | :network), message: String?, ?run_id: String?, ?html_url: String?) -> instance
+    def with: (**untyped fields) -> instance
+  end
+end

@@ -1,0 +1,19 @@
+module Notifications
+  class TeamsNotifier
+    @channel: untyped
+
+    SCHEMA: String
+
+    def initialize: (untyped channel) -> void
+    def deliver: (Message message) -> nil
+    def payload: (Message message) -> Hash[Symbol, untyped]
+
+    private
+
+    def body: (Message message) -> Array[Hash[Symbol, untyped]]
+    def section: (String heading, Array[String] items) -> Array[Hash[Symbol, untyped]]
+    def rich: (Array[Hash[Symbol, untyped]] inlines, ?spacing: String?) -> Hash[Symbol, untyped]
+    def run: (String? text, **String options) -> Hash[Symbol, untyped]
+    def actions: (Message message) -> Array[Hash[Symbol, untyped]]
+  end
+end

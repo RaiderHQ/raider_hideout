@@ -1,0 +1,5 @@
+module Builds
+  module FailureTag
+    def self.for: (Integer test_case_id, Comparison? comparison, untyped verdicts, String? default_branch) -> [ String, Symbol ]?
+  end
+end

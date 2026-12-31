@@ -1,0 +1,5 @@
+module Retention
+  self.@config: Config?
+
+  def self.config: () -> Config
+end

@@ -74,6 +74,24 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
+      - name: Look for code smells # with a path: bare `reek` reads stdin when there is no terminal
+        run: bundle exec reek .
+
+  types:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Check the types of app/services and lib
+        run: bundle exec steep check
 
   test:
     runs-on: ubuntu-24.04

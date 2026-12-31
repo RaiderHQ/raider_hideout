@@ -1,0 +1,21 @@
+module Notifications
+  class PermanentError < StandardError
+    @body: String?
+
+    attr_reader body: String?
+
+    def initialize: (?untyped message, ?body: untyped) -> void
+  end
+
+  class RetryableError < StandardError
+    @retry_after: Integer?
+    @body: String?
+
+    attr_reader retry_after: Integer?
+    attr_reader body: String?
+
+    def initialize: (?untyped message, ?retry_after: untyped, ?body: untyped) -> void
+  end
+
+  def self.notifier_for: (untyped channel) -> untyped
+end

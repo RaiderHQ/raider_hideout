@@ -1,0 +1,21 @@
+module Search
+  class BaseQuery
+    @project: untyped
+    @filter: untyped
+    @now: Time
+
+    PER_PAGE: Integer
+
+    def initialize: (untyped project, untyped filter, ?now: Time) -> void
+    def branch: () -> String?
+
+    private
+
+    def in_range: () -> untyped
+    def contains: (untyped scope, Array[String] columns, String value) -> untyped
+    def with_tags: (untyped scope) -> untyped
+    def flaky_case_ids: () -> untyped
+    def quarantined_case_ids: () -> untyped
+    def parse_time: (untyped value) -> untyped
+  end
+end

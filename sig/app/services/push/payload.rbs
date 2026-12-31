@@ -1,0 +1,13 @@
+module Push
+  module Payload
+    MAX_BYTES: Integer
+    NAME_LENGTH: Integer
+    LABEL_LENGTH: Integer
+
+    def self.for: (untyped build, Array[String] events, ?attempt: Integer) -> Hash[Symbol, String]
+    def self.title: (untyped build, untyped project, Array[String] events, Integer attempt) -> String
+    def self.body: (untyped build, String? name, Integer name_length) -> String
+    def self.path: (untyped project, untyped build, untyped first_failed) -> String
+    def self.shrink: (Hash[Symbol, String] payload, untyped build, String? name) -> Hash[Symbol, String]
+  end
+end

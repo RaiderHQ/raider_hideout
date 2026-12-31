@@ -1,0 +1,19 @@
+module Analytics
+  module BuildPoints
+    class Point < Struct[untyped]
+      attr_accessor id: Integer
+      attr_accessor created_at: Time
+      attr_accessor passed: Integer
+      attr_accessor failed: Integer
+      attr_accessor quarantined: Integer
+      attr_accessor duration_ms: Integer?
+      attr_accessor flaky_count: Integer?
+
+      def self.new: (id: Integer, created_at: Time, passed: Integer, failed: Integer, quarantined: Integer, duration_ms: Integer?, flaky_count: Integer?) -> instance
+      def pass_rate: () -> Integer?
+    end
+
+    def self.in: (untyped project, branch: String?, range: Range[Time?]) -> Array[Point]
+    def self.average: (Array[Numeric?] values) -> Integer?
+  end
+end

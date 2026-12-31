@@ -1,0 +1,30 @@
+module Analytics
+  class Trend < Query
+    @weekly: bool
+    @points: Array[Point]?
+
+    class Point < Struct[untyped]
+      attr_accessor date: Date
+      attr_accessor executed: Integer
+      attr_accessor failed: Integer
+      attr_accessor failure_rate: Integer?
+      attr_accessor avg_test_duration_ms: Integer?
+      attr_accessor avg_build_duration_ms: Integer?
+      attr_accessor flaky_count: Integer?
+
+      def self.new: (date: Date, executed: Integer, failed: Integer, failure_rate: Integer?, avg_test_duration_ms: Integer?, avg_build_duration_ms: Integer?, flaky_count: Integer?) -> instance
+    end
+
+    def initialize: (untyped project, untyped filter, ?now: Time) -> void
+    def weekly?: () -> bool
+    def points: () -> Array[Point]
+
+    private
+
+    def range_start: () -> Time
+    def dates: () -> untyped
+    def bucket: (untyped time) -> Date
+    def run_totals: () -> Array[[ Time, Integer, Integer, Integer ]]
+    def point: (Date date, Array[[ Time, Integer, Integer, Integer ]] runs, Array[BuildPoints::Point] builds) -> Point
+  end
+end

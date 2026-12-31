@@ -1,0 +1,44 @@
+module Flakiness
+  class Sample < Data
+    attr_reader status: String
+    attr_reader commit_sha: String?
+    attr_reader retried_flaky: bool
+
+    def self.new: (status: String, commit_sha: String?, retried_flaky: bool) -> instance
+    def with: (**untyped fields) -> instance
+  end
+
+  class Verdict < Data
+    attr_reader flaky: bool
+    attr_reader reason: String?
+    attr_reader flip_rate: Float
+
+    def self.new: (flaky: bool, reason: String?, flip_rate: Float) -> instance
+    def with: (**untyped fields) -> instance
+  end
+
+  class Analyzer
+    @samples: Array[Sample]
+    @executed: Array[Sample]
+    @reason: String?
+    @flips: Integer?
+
+    WINDOW: Integer
+    MIN_SAMPLES: Integer
+    MIN_FLIPS: Integer
+    FLIP_THRESHOLD: Float
+    EXECUTED: Array[String]
+
+    def self.call: (Array[Sample] samples) -> Verdict
+    def initialize: (Array[Sample] samples) -> void
+    def call: () -> Verdict
+
+    private
+
+    def reason: () -> String?
+    def flips: () -> Integer
+    def flip_rate: () -> Float
+    def frequent_flips?: () -> bool
+    def same_commit?: () -> bool
+  end
+end

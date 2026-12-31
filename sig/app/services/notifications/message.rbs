@@ -1,0 +1,32 @@
+module Notifications
+  class Message < Data
+    attr_reader title: String
+    attr_reader headline: String
+    attr_reader summary: String
+    attr_reader project_name: String
+    attr_reader branch: String?
+    attr_reader commit: String?
+    attr_reader failures: Array[String]
+    attr_reader new_flaky: Array[String]
+    attr_reader pass_rate: Integer?
+    attr_reader build_url: String
+    attr_reader pr_url: String?
+
+    def self.new: (title: String, headline: String, summary: String, project_name: String, branch: String?, commit: String?, failures: Array[String], new_flaky: Array[String], pass_rate: Integer?, build_url: String, pr_url: String?) -> instance
+    def with: (**untyped fields) -> instance
+  end
+
+  class Message
+    MAX_LISTED: Integer
+    COMMIT_LENGTH: Integer
+    ITEM_LENGTH: Integer
+
+    def self.for_build: (untyped build, Array[String] events, url_options: Hash[Symbol, untyped], ?attempt: Integer) -> Message
+    def self.summary_for: (untyped build, bool rerun) -> String
+    def self.test: (untyped channel, url_options: Hash[Symbol, untyped]) -> Message
+    def self.headline_for: (untyped build, Array[String] events) -> String
+    def self.commit_label: (untyped build) -> String?
+    def self.failures_for: (untyped build) -> Array[String]
+    def self.new_flaky_for: (untyped build) -> Array[String]
+  end
+end

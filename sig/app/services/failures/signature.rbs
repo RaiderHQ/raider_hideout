@@ -1,0 +1,35 @@
+module Failures
+  module Signature
+    class Result < Data
+      attr_reader exception_class: String
+      attr_reader normalized_message: String?
+      attr_reader frame: String
+      attr_reader digest: String
+
+      def self.new: (exception_class: String, normalized_message: String?, frame: String, digest: String) -> instance
+      def with: (**untyped fields) -> instance
+    end
+
+    MESSAGE_LIMIT: Integer
+    CUCUMBER_STEP_SUFFIX: Regexp
+    QUOTED: Regexp
+    UUID: Regexp
+    HEX: Regexp
+    DIGITS: Regexp
+    LIBRARY_MARKERS: Array[String]
+    APP_ROOTS: Regexp
+    ABSOLUTE: Regexp
+    LINE_NUMBER: Regexp
+    FRAME_LIMIT: Integer
+    OWNER_PREFIX: Regexp
+    STEP_PLACEHOLDERS: Array[String]
+
+    def self?.for: (exception_class: String?, message: String?, app_frame: untyped, backtrace: Array[String] | String | nil) -> Result
+    def self?.normalize_message: (String? message) -> String?
+    def self?.fallback_frame: (Array[String] | String | nil backtrace) -> String?
+    def self?.slashed: (String line) -> String
+    def self?.normalize_frame: (String? line) -> String
+    def self?.frame_label: (String label) -> String
+    def self?.cut_absolute: (String path) -> untyped
+  end
+end

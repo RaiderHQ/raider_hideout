@@ -1,0 +1,32 @@
+module Builds
+  class GateReport
+    @build: untyped
+    @rules: Array[Rule]?
+    @stored_rules: Hideout::json?
+
+    RULES: Array[String]
+    LABELS: Hash[String, String]
+
+    class Rule < Data
+      attr_reader rule: String
+      attr_reader outcome: String
+      attr_reader detail: String?
+      attr_reader stored: Hideout::json
+
+      def self.new: (rule: String, outcome: String, detail: String?, stored: Hideout::json) -> instance
+      def with: (**untyped fields) -> instance
+    end
+
+    def self.detail: (String name, Hideout::json stored) -> String?
+    def initialize: (untyped build) -> void
+    def state: () -> String
+    def evaluated?: () -> bool
+    def rules: () -> Array[Rule]
+    def failed_rules: () -> Array[Rule]
+
+    private
+
+    def stored_rules: () -> Hideout::json
+    def parse_stored_rules: () -> Hideout::json
+  end
+end

@@ -1,0 +1,20 @@
+class Backup
+  class Offsite
+    @client: untyped
+    @bucket: String
+
+    PREFIX: String
+    ERRORS: Array[untyped]
+
+    def self.enabled?: (?Hideout::_Env env) -> bool
+    def self.client: (?Hideout::_Env env) -> untyped
+    def initialize: (?client: untyped, ?bucket: untyped) -> void
+    def upload: (String | Pathname path) -> void
+    def rotate: () -> void
+    def fetch: (String name, String | Pathname dir) -> Pathname
+
+    private
+
+    def remote_names: () -> Array[String]
+  end
+end

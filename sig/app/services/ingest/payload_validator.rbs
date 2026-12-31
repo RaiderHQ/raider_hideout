@@ -1,0 +1,31 @@
+class Ingest
+  class PayloadValidator
+    @data: untyped
+    @part_names: Array[String]
+    @statuses: Array[String]
+
+    SUPPORTED_VERSIONS: Array[Integer]
+    STATUSES: Array[String]
+    STATUSES_BY_VERSION: Hash[Integer, Array[String]]
+    REQUIRED_STRINGS: Array[String]
+    INTEGER_FIELDS: Array[String]
+    MAX_INT: Integer
+    MAX_STRING: Integer
+
+    def initialize: (untyped data, untyped part_names) -> void
+    def errors: () -> Array[String]
+
+    private
+
+    def run_errors: (Array[String] errors) -> void
+    def pr_errors: (Array[String] errors, untyped pr) -> void
+    def shard_errors: (Array[String] errors, untyped shard) -> void
+    def length_errors: (Array[String] errors, untyped value, String label) -> void
+    def results_errors: (Array[String] errors) -> void
+    def attachment_errors: (Array[String] errors, untyped attachments, Integer i) -> void
+    def integer_errors: (Array[String] errors, untyped value, String label, ?min: Integer) -> void
+    def range_errors: (Array[String] errors, Integer value, String label, Integer min) -> void
+    def present_string?: (untyped value) -> bool
+    def iso_time?: (untyped value) -> untyped
+  end
+end

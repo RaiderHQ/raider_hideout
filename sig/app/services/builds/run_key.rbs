@@ -1,0 +1,17 @@
+module Builds
+  module RunKey
+    PROVIDER: String
+    BUILD_KEY: Regexp
+    REPOSITORY: Regexp
+    RUN_ID: Regexp
+    MAX_ATTEMPT: Integer
+
+    def self?.from_ci: (untyped ci) -> String?
+    def self?.from_build_key: (untyped build_key) -> [ String, Integer ]?
+
+    MAX_KEY_LENGTH: Integer
+
+    def self?.find_build: (untyped project, untyped build_key) -> [ untyped, Integer ]?
+    def self?.attempt: (untyped value) -> Integer
+  end
+end

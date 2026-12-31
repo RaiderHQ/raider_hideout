@@ -1,0 +1,27 @@
+module Analytics
+  class TestRanking < Query
+    @mode: String
+
+    MODES: Array[String]
+    ORDER_BY: Hash[String, String]
+    LAST_FAILURE: String
+
+    class Row < Struct[untyped]
+      attr_accessor test_case: untyped
+      attr_accessor failures: Integer
+      attr_accessor executed: Integer
+      attr_accessor failure_rate: Integer?
+      attr_accessor last_failure_at: Time?
+      attr_accessor avg_duration_ms: Integer
+      attr_accessor max_duration_ms: Integer
+      attr_accessor total_duration_ms: Integer
+      attr_accessor flaky: bool
+      attr_accessor quarantined: bool
+
+      def self.new: (test_case: untyped, failures: Integer, executed: Integer, failure_rate: Integer?, last_failure_at: Time?, avg_duration_ms: Integer, max_duration_ms: Integer, total_duration_ms: Integer, flaky: bool, quarantined: bool) -> instance
+    end
+
+    def initialize: (untyped project, Filter filter, mode: String, ?now: Time) -> void
+    def rows: (limit: Integer) -> Array[Row]
+  end
+end

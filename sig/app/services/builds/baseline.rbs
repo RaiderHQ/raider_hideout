@@ -1,0 +1,15 @@
+module Builds
+  class Baseline
+    @build: untyped
+
+    CANDIDATE_LIMIT: Integer
+
+    def self.assign!: (untyped build) -> nil
+    def initialize: (untyped build) -> void
+    def assign!: () -> nil
+
+    private
+
+    def find: () -> untyped
+  end
+end

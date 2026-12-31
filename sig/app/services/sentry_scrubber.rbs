@@ -1,0 +1,5 @@
+module SentryScrubber
+  DROPPED_HEADERS: Array[String]
+
+  def self.call: (untyped event, untyped _hint) -> untyped
+end

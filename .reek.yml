@@ -1,0 +1,135 @@
+# The same detectors as ruby_raider's
+exclude_paths:
+  - vendor
+  - node_modules
+  - tmp
+  - db
+
+detectors:
+  Attribute:
+    enabled: false
+
+  BooleanParameter:
+    enabled: false
+
+  ControlParameter:
+    enabled: false
+
+  DataClump:
+    enabled: false
+
+  DuplicateMethodCall:
+    enabled: false
+
+  FeatureEnvy:
+    enabled: false
+
+  IrresponsibleModule:
+    enabled: false
+
+  LongParameterList:
+    enabled: false
+
+  ManualDispatch:
+    enabled: false
+
+  NestedIterators:
+    enabled: false
+
+  NilCheck:
+    enabled: false
+
+  RepeatedConditional:
+    enabled: false
+
+  TooManyMethods:
+    enabled: false
+
+  TooManyStatements:
+    enabled: false
+
+  UncommunicativeVariableName:
+    enabled: false
+
+  UnusedParameters:
+    enabled: false
+
+  UtilityFunction:
+    enabled: false
+
+  # Baseline of warnings that predate reek in CI (2026-12-31). Remove an entry when its code is reworked.
+  InstanceVariableAssumption:
+    exclude:
+      - "Analytics::FlakyRanking"
+      - "Analytics::Query"
+      - "Analytics::TestRanking"
+      - "Analytics::Trend"
+      - "Api::V1::ProjectPresenter"
+      - "Build"
+      - "Builds::RerunPanel"
+      - "Ingest::PayloadValidator"
+      - "InvitationMailer"
+      - "Organizations::MembershipChange"
+      - "Retention::Purge"
+      - "Search::ResultsQuery"
+      - "Search::TestsQuery"
+  MissingSafeMethod:
+    exclude:
+      - "Backup"
+      - "Build"
+      - "Builds::Baseline"
+      - "Builds::Gate"
+      - "Github::Client"
+      - "InstanceSetup"
+      - "Invitation"
+      - "Organizations::MembershipChange"
+      - "PersonalToken"
+      - "Quarantine"
+      - "TracesController"
+      - "User"
+      - "VapidKey"
+  TooManyConstants:
+    exclude:
+      - "Api::V1::Public::Reader"
+      - "BuildSummary"
+      - "Builds::RunKey"
+      - "CiAccess"
+      - "Failures::Signature"
+      - "Ingest::PayloadValidator"
+      - "PersonalToken"
+      - "ProductionChecks"
+      - "Projects::RunTests"
+      - "PushSubscription"
+      - "RaiderMcp::Tools::Base"
+      - "RunRequest"
+      - "Search::Filter"
+      - "TestResult"
+      - "UiHelper"
+  TooManyInstanceVariables:
+    exclude:
+      - "Analytics::Csv"
+      - "AnalyticsController"
+      - "BuildsController"
+      - "ErrorsController"
+      - "ExploreController"
+      - "MembershipsController"
+      - "OrganizationsController"
+      - "PhoneNotificationsController"
+      - "Push::Recipients::Facts"
+      - "Retention::Purge"
+      - "RunsController"
+      - "Search::Filter"
+      - "TestCasesController"
+  UncommunicativeModuleName:
+    exclude:
+      - "Api::V1"
+  UncommunicativeParameterName:
+    exclude:
+      - "Ingest::PayloadValidator#attachment_errors"
+      - "ingest"
+
+directories:
+  # Rails sets these up in callbacks and hands them to the view
+  app/controllers:
+    InstanceVariableAssumption:
+      enabled: false

@@ -1,0 +1,32 @@
+module Github
+  class Client
+    @token: String?
+
+    class Error < StandardError
+    end
+
+    HOST: String
+    TIMEOUT: Integer
+    MAX_MESSAGE: Integer
+    NETWORK_ERRORS: Array[singleton(Exception)]
+
+    def initialize: (String? token) -> void
+    def inspect: () -> String
+    def repository: (String owner, String repo) -> Response
+    def workflow: (String owner, String repo, String workflow) -> Response
+    def rerun_failed_jobs: (String owner, String repo, String | Integer run_id) -> Response
+    def dispatch_workflow: (String owner, String repo, String workflow, ref: untyped, ?inputs: untyped) -> Response
+
+    private
+
+    def checked_inputs: (untyped inputs) -> Hash[String, untyped]
+    def run_details: (Hideout::json? parsed, String owner, String repo) -> [ String?, String? ]
+    def check_parts!: (untyped owner, untyped repo) -> void
+    def check_workflow!: (untyped workflow) -> void
+    def request: (untyped verb, String path) -> Response
+    def exchange: (untyped verb, String path, ?body: Hash[Symbol, untyped]?) -> [ Response, Hideout::json? ]
+    def headers: () -> Hash[String, String]
+    def parse: (String? body) -> Hideout::json?
+    def message_from: (Hideout::json? parsed) -> String?
+  end
+end

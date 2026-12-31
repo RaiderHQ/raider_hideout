@@ -1,0 +1,18 @@
+module Analytics
+  class FileRanking < Query
+    ORDER: String
+
+    class Row < Struct[untyped]
+      attr_accessor file_path: String
+      attr_accessor tests: Integer
+      attr_accessor executed: Integer
+      attr_accessor failures: Integer
+      attr_accessor failure_rate: Integer?
+      attr_accessor total_duration_ms: Integer
+
+      def self.new: (file_path: String, tests: Integer, executed: Integer, failures: Integer, failure_rate: Integer?, total_duration_ms: Integer) -> instance
+    end
+
+    def rows: (limit: Integer) -> Array[Row]
+  end
+end

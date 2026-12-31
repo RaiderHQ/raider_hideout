@@ -1,0 +1,17 @@
+module Search
+  class ResultsQuery < BaseQuery
+    @scope: untyped
+
+    ORDERS: Hash[String, String]
+    MESSAGE_COLUMNS: Array[String]
+    TEXT_COLUMNS: Array[String]
+
+    def self.first_line: (String? message) -> String
+    def count: () -> Integer
+    def page: (limit: Integer, offset: Integer) -> untyped
+
+    private
+
+    def scope: () -> untyped
+  end
+end

@@ -1,0 +1,16 @@
+module Hideout
+  # A parsed JSON object
+  type json = Hash[String, untyped]
+
+  # What the settings need of ENV, so a Hash works too
+  interface _Env
+    def []: (String name) -> String?
+    def fetch: (String name, ?String default) -> String
+    def []=: (String name, String value) -> void
+  end
+
+  # IO and StringIO
+  interface _Output
+    def puts: (*untyped) -> void
+  end
+end

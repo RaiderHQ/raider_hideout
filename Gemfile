@@ -65,6 +65,12 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Code smells, with a baseline in .reek.yml [https://github.com/troessner/reek]
+  gem "reek", require: false
+
+  # Type checking of app/services and lib, with signatures in sig/ [https://github.com/soutaro/steep]
+  gem "steep", require: false
 end
 
 group :development do

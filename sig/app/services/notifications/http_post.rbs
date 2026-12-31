@@ -1,0 +1,14 @@
+module Notifications
+  module HttpPost
+    TIMEOUT: Integer
+    NETWORK_ERRORS: Array[singleton(Exception)]
+    MAX_RETRY_AFTER: Integer
+    MAX_BODY: Integer
+    MAX_DETAIL: Integer
+
+    def self.call: (String url, Hash[Symbol, untyped] payload) -> nil
+    def self.handle: (Net::HTTPResponse response) -> nil
+    def self.sanitized: (PermanentError | RetryableError error, untyped channel) -> (PermanentError | RetryableError)
+    def self.retry_after: (String? value) -> Integer?
+  end
+end

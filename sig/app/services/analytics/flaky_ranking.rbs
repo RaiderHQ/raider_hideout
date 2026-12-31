@@ -1,0 +1,22 @@
+module Analytics
+  class FlakyRanking < Query
+    ORDER: String
+
+    class Row < Struct[untyped]
+      attr_accessor test_case: untyped
+      attr_accessor flip_rate: Integer?
+      attr_accessor reason: String?
+      attr_accessor flaky_since_build: untyped
+      attr_accessor sample_count: Integer
+      attr_accessor quarantined: bool
+
+      def self.new: (test_case: untyped, flip_rate: Integer?, reason: String?, flaky_since_build: untyped, sample_count: Integer, quarantined: bool) -> instance
+    end
+
+    def rows: (limit: Integer) -> Array[Row]
+
+    private
+
+    def scope: () -> untyped
+  end
+end

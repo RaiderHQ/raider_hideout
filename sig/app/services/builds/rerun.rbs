@@ -1,0 +1,34 @@
+module Builds
+  class Rerun
+    @build: untyped
+    @user: untyped
+
+    class Outcome < Data
+      attr_reader ok: bool
+      attr_reader message: String
+      attr_reader rerun: untyped
+
+      def self.new: (ok: bool, message: String, rerun: untyped) -> instance
+      def with: (**untyped fields) -> instance
+    end
+
+    NO_TOKEN: String
+    NOT_RERUNNABLE: String
+    COPY: Hash[Integer, String]
+    BUSY: String
+    NETWORK: String
+
+    def self.call: (build: untyped, user: untyped) -> Outcome
+    def self.error_copy: ((Integer | :network)? code) -> String
+    def initialize: (untyped build, untyped user) -> void
+    def call: () -> Outcome
+
+    private
+
+    def precheck: () -> Outcome?
+    def request_rerun: (untyped rerun) -> Outcome
+    def status_for: (Integer | :network code) -> String
+    def copy_for: (Integer | :network code, Integer attempt_before) -> String
+    def refuse: (String message) -> Outcome
+  end
+end

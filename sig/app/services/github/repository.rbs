@@ -1,0 +1,10 @@
+module Github
+  module Repository
+    PART: Regexp
+    RUN_ID: Regexp
+    KEY: Regexp
+
+    def self?.valid_part?: (untyped value) -> bool
+    def self?.from_build: (untyped build) -> untyped
+  end
+end

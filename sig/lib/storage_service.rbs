@@ -1,0 +1,20 @@
+module StorageService
+  SERVICES: Array[String]
+  DEPRECATED_SERVICE: String
+  FALLBACKS: Hash[String, String]
+  DEPRECATION_WARNING: String
+  TRUE_VALUES: Array[String]
+
+  def self.service: (?Hideout::_Env env) -> String
+  def self.s3?: (?Hideout::_Env env) -> bool
+  def self.known_service?: (?Hideout::_Env env) -> bool
+  def self.setting: (String name, ?Hideout::_Env env) -> String
+  def self.deprecated?: (?Hideout::_Env env) -> bool
+  def self.path_style?: (?Hideout::_Env env) -> bool
+  def self.region: (?Hideout::_Env env) -> String
+  def self.s3_options: (?Hideout::_Env env) -> Hash[Symbol, untyped]
+  def self.backup_options: (?Hideout::_Env env) -> Hash[Symbol, untyped]
+  def self.s3_origin: (?Hideout::_Env env) -> String?
+  def self.valid_endpoint?: (String? value) -> bool
+  def self.parse_endpoint: (String? value) -> URI::Generic?
+end

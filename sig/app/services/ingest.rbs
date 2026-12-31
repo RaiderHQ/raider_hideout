@@ -1,0 +1,58 @@
+class Ingest
+  @project: untyped
+  @raw_payload: untyped
+  @files: Hash[String, untyped]
+
+  MAX_ATTACHMENT_BYTES: Integer
+  MAX_VIDEO_BYTES: Integer
+  MAX_TRACE_BYTES: Integer
+  TRACE_CONTENT_TYPE: String
+
+  class Result < Data
+    attr_reader run: untyped
+    attr_reader created: bool
+
+    def self.new: (run: untyped, created: bool) -> instance
+    def with: (**untyped fields) -> instance
+  end
+
+  BACKFILL_COLUMNS: Array[Symbol]
+
+  class Invalid < StandardError
+    @details: Array[String]
+
+    attr_reader details: Array[String]
+
+    def initialize: (untyped details) -> void
+  end
+
+  def self.call: (project: untyped, payload: untyped, files: Hash[String, untyped]) -> Result
+  def self.limit_for: (String? content_type) -> Integer
+  def initialize: (project: untyped, payload: untyped, files: untyped) -> void
+  def call: () -> Result
+
+  private
+
+  def parse: () -> untyped
+  def replace_nul: (untyped value) -> untyped
+  def persist: (untyped data) -> untyped
+  def find_or_create_build: (untyped data) -> untyped
+  def build_key_for: (Hideout::json data, untyped ci, String? run_key) -> untyped
+  def find_or_create_by_key: (untyped data, untyped key) -> untyped
+  def create_keyed_build: (untyped data, untyped key, untyped run_key) -> untyped
+  def existing_build: (untyped run_key, untyped key) -> untyped
+  def raise_latest_attempt: (untyped build, Integer attempt) -> untyped
+  def backfill_build: (untyped build, Hideout::json data) -> void
+  def build_attributes: (Hideout::json data) -> Hash[Symbol, untyped]
+  def run_attributes: (Hideout::json data) -> Hash[Symbol, untyped]
+  def upsert_test_cases: (Array[Hideout::json] results) -> Hash[String, Integer]
+  def insert_results: (untyped run, Array[Hideout::json] results, Hash[String, Integer] case_ids) -> void
+  def dropped_attachments: (Hideout::json result) -> Array[Hideout::json]
+  def oversized?: (Hideout::json attachment) -> bool
+  def stored_app_frame: (untyped frame) -> String?
+  def group_failures: (untyped run, Array[Hideout::json] results) -> void
+  def count_attributes: (Array[Hideout::json] results) -> Hash[Symbol, untyped]
+  def attach_files: (untyped run, Array[Hideout::json] results) -> void
+  def safe_url: (untyped value) -> String?
+  def parse_time: (String? value) -> Time?
+end

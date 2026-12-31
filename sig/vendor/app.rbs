@@ -1,0 +1,38 @@
+# Parts of the app that aren't type checked, as app/services uses them
+ApiToken: untyped
+ApplicationController: untyped
+Build: untyped
+BuildRerun: untyped
+CiAccess: untyped
+ErrorGroup: untyped
+FlakinessJob: untyped
+GateRule: untyped
+Membership: untyped
+NotificationMailer: untyped
+Organization: untyped
+PushMutedProject: untyped
+PushPreference: untyped
+PushSubscription: untyped
+Quarantine: untyped
+Run: untyped
+RunRequest: untyped
+TestCase: untyped
+TestCaseVerdict: untyped
+TestResult: untyped
+User: untyped
+
+module Api
+  module V1
+    BuildPresenter: untyped
+    ErrorGroupPresenter: untyped
+    ProjectPresenter: untyped
+    QuarantinePresenter: untyped
+    TestCasePresenter: untyped
+
+    module Public
+      class Reader
+        type json_list = { data: Array[untyped], meta: Hash[Symbol, untyped] }
+      end
+    end
+  end
+end

@@ -1,0 +1,7 @@
+module Notifications
+  module SafeUrl
+    MAX_LENGTH: Integer
+
+    def self.valid?: (String? url) -> bool
+  end
+end

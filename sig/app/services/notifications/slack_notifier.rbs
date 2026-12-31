@@ -1,0 +1,22 @@
+module Notifications
+  class SlackNotifier
+    @channel: untyped
+
+    MAX_TEXT: Integer
+    MAX_HEADER: Integer
+
+    def initialize: (untyped channel) -> void
+    def deliver: (Message message) -> nil
+    def payload: (Message message) -> Hash[Symbol, untyped]
+
+    private
+
+    def blocks: (Message message) -> Array[Hash[Symbol, untyped]]
+    def details: (Message message) -> String
+    def buttons: (Message message) -> Array[Hash[Symbol, untyped]]
+    def button: (String label, String? url) -> Hash[Symbol, untyped]
+    def section: (String text) -> Hash[Symbol, untyped]
+    def bullets: (Array[String] items) -> String
+    def esc: (String? value) -> String
+  end
+end

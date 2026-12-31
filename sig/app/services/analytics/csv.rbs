@@ -1,0 +1,27 @@
+module Analytics
+  class Csv
+    @project: untyped
+    @filter: Filter
+    @list: String
+    @test_url: untyped
+    @now: Time
+
+    LISTS: Array[String]
+    LIMIT: Integer
+    FORMULA: Regexp
+    HEADERS: Hash[String, Array[String]]
+
+    def self.guard: (untyped value) -> String?
+    def initialize: (untyped project, Filter filter, list: String, test_url: ^(untyped test) -> String, ?now: Time) -> void
+    def filename: () -> String
+    def to_csv: () -> untyped
+
+    private
+
+    def rows: () -> untyped
+    def test_rows: () -> Array[Array[untyped]]
+    def flaky_rows: () -> Array[Array[untyped]]
+    def file_rows: () -> Array[Array[untyped]]
+    def trend_rows: () -> Array[Array[untyped]]
+  end
+end

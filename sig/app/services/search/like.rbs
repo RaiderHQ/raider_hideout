@@ -1,0 +1,5 @@
+module Search
+  module Like
+    def self.escape: (String? value) -> String
+  end
+end
