@@ -8,6 +8,8 @@ RSpec.describe "Resetting a password", type: :system do
   def ask_for_link(email)
     visit new_session_path
     click_on "Forgot password?"
+    # Both pages have an email field: wait, or the address goes into the page being left.
+    expect(page).to have_current_path(new_password_path)
     fill_in "email_address", with: email
     click_on "Email reset instructions"
     expect(page).to have_content("Password reset instructions sent (if user with that email address exists).")

@@ -29,6 +29,12 @@ RSpec.describe "Stored attachments", type: :system do
     expect(answer.code).to eq("201"), answer.body
   end
 
+  # Attachment ids repeat between specs and the browser may keep a file for five minutes.
+  before do
+    visit new_session_path
+    page.driver.browser.execute_cdp("Network.clearBrowserCache")
+  end
+
   after { ActiveStorage::Blob.find_each { |blob| blob.service.delete(blob.key) } }
 
   it "shows the screenshot, only ever downloads HTML, and hides both from strangers" do
@@ -36,7 +42,8 @@ RSpec.describe "Stored attachments", type: :system do
     upload
     visit project_build_path(project, Build.sole)
     image = find("img[alt=screenshot]")
-    expect(page.evaluate_script("arguments[0].naturalWidth", image)).to eq(1)
+    width = page.evaluate_async_script("const [img, done] = arguments; img.decode().then(() => done(img.naturalWidth));", image)
+    expect(width).to eq(1)
     link = find_link("page.html")[:href]
 
     file = fetch(link)
