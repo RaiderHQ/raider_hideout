@@ -84,7 +84,7 @@ group :development do
   gem "kamal", require: false
 end
 
-gem "pagy", "~> 43.8"
+gem "pagy", "~> 43.9"
 gem "chartkick", "~> 5.1"
 # Analytics CSV export; a bundled gem since Ruby 3.4, so it must be listed (spec 2026-10-28 §4.6).
 gem "csv", "~> 3.3"
