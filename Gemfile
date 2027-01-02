@@ -8,7 +8,7 @@ gem "propshaft"
 gem "sqlite3", ">= 2.1"
 # Optional: DB_ADAPTER=postgresql switches the primary database (spec 2026-10-20 §4.3).
 group :postgres do
-  gem "pg", "~> 1.5"
+  gem "pg", "~> 1.7"
 end
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
