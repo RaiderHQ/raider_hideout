@@ -21,7 +21,7 @@ gem "stimulus-rails"
 # Web Push for phone notifications. openssl is pinned to Ruby 4.0.10's bundled default gem so the Docker build needs no
 # libssl-dev; re-check on a Ruby bump.
 gem "web-push", "~> 3.1"
-gem "openssl", "4.0.2"
+gem "openssl", "4.1.0"
 
 # Use Tailwind CSS [https://github.com/rails/tailwindcss-rails]
 gem "tailwindcss-rails"
